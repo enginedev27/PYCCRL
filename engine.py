@@ -113,3 +113,5 @@ class Engine():
         self.archived_info['time'] = int((time.time()-start)*1000)/1000
         self.archived_info['nps'] = int(self.archived_info['nodes']/self.archived_info['time'])
         return chess.engine.PlayResult(move=self.archived_info['pv'][0], info=self.archived_info, ponder=None)
+    def quit():
+        pass

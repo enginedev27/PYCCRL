@@ -14,6 +14,7 @@ class Engine():
         self.break_flag = False
         self.archived_info = None
         self.end = None
+        self.is_over = False
     def configure(self, option: dict): # ignore
         pass
     def evaluate(self, board: chess.Board): # boilerplate code
@@ -62,6 +63,7 @@ class Engine():
         self.pv = []
         self.best = {}
         self.nodes = 0
+        self.is_over = False
         current_color = color
         self.break_flag = False
         start = time.time()
@@ -72,6 +74,9 @@ class Engine():
             if depth == root_depth:
                 final_score = score
             board.push(self.best[depth])
+            if board.is_game_over():
+                self.is_over = True
+                break
             depth -= 1
             current_color *= -1
         while len(root_board.move_stack) != len(board.move_stack):
@@ -101,7 +106,7 @@ class Engine():
         start = time.time()
         while True:
             self.compute_pv(board, start_depth, root_color)
-            if self.break_flag:
+            if self.break_flag or self.is_over:
                 break
             start_depth += 1
         self.archived_info['time'] = int((time.time()-start)*1000)/1000

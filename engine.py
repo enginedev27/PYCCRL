@@ -39,8 +39,8 @@ class Engine():
         if time.time() > self.end:
             self.break_flag = True
             return None
-        self.nodes += 1
         if depth == 0 or board.is_game_over(): # checking for draw claims would lose more nps than adding a random element to the eval
+            self.nodes += 1
             return color*self.evaluate(board)
         value = -sys.maxsize
         for move in board.legal_moves:
@@ -112,5 +112,5 @@ class Engine():
         self.archived_info['time'] = int((time.time()-start)*1000)/1000
         self.archived_info['nps'] = int(self.archived_info['nodes']/self.archived_info['time'])
         return chess.engine.PlayResult(move=self.archived_info['pv'][0], info=self.archived_info, ponder=None)
-    def quit():
+    def quit(self):
         pass

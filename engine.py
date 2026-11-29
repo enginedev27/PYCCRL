@@ -73,8 +73,9 @@ class Engine():
                 break
             if depth == root_depth:
                 final_score = score
-            board.push(self.best[depth])
-            if board.is_game_over():
+            try:
+                board.push(self.best[depth])
+            except KeyError:
                 self.is_over = True
                 break
             depth -= 1

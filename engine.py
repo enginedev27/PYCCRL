@@ -34,7 +34,7 @@ class Engine():
         rook_value *= 500
         queen_value = len(board.pieces(chess.QUEEN, chess.WHITE))-len(board.pieces(chess.QUEEN, chess.BLACK))
         queen_value *= 900
-        return pawn_value+knight_value+bishop_value+rook_value+queen_value+random.randint(-2, 2)
+        return pawn_value+knight_value+bishop_value+rook_value+queen_value+random.randint(-10, 10)
     def search(self, board: chess.Board, depth: int, color: int, root_depth: int): # more boilerplate code
         if time.time() > self.end:
             self.break_flag = True

@@ -14,7 +14,7 @@ class Engine():
         self.break_flag = False
         self.archived_info = None
         self.end = None
-    def configure(option: dict): # ignore
+    def configure(self, option: dict): # ignore
         pass
     def evaluate(self, board: chess.Board): # boilerplate code
         if board.result() == "1-0":

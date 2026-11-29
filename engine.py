@@ -19,11 +19,11 @@ class Engine():
         pass
     def evaluate(self, board: chess.Board): # boilerplate code
         if board.result() == "1-0":
-            return sys.maxsize
+            return sys.maxsize-random.randint(1, 10)
         elif board.result() == "0-1":
-            return -sys.maxsize
+            return -sys.maxsize+random.randint(1, 10)
         elif board.result() == "1/2-1/2": # adding checks for draw claim would reduce nps tenfold!
-            return 0
+            return random.randint(-10, 10)
         pawn_value = len(board.pieces(chess.PAWN, chess.WHITE))-len(board.pieces(chess.PAWN, chess.BLACK))
         pawn_value *= 100
         knight_value = len(board.pieces(chess.KNIGHT, chess.WHITE))-len(board.pieces(chess.KNIGHT, chess.BLACK))
@@ -73,9 +73,8 @@ class Engine():
                 break
             if depth == root_depth:
                 final_score = score
-            try:
-                board.push(self.best[depth])
-            except KeyError:
+            board.push(self.best[depth])
+            if board.is_game_over():
                 self.is_over = True
                 break
             depth -= 1
